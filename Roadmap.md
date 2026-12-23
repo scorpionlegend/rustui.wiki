@@ -197,7 +197,7 @@ The earlier brace-based proposal is superseded by this direction; the existing
 | Element and attribute registry with kebab-case naming | 🟩 Finished (`Registry::builtin` with `ElementDef`/`AttributeDef`, `ValueKind`, `ChildPolicy` and `kebab_case` normalization) |
 | Span-preserving AST parser with diagnostics | 🟩 Finished (spans on every node; recovering parser; `Error::render` with source excerpt and caret) |
 | Lowering to the same `WidgetNode` tree | 🟩 Finished (`rustui-rui::lower` maps the AST through the registry into `WidgetNode`s with span diagnostics) |
-| Capability design for windows and layouts, labels and text, buttons and inputs, lists and collections, event handlers, data bindings, conditional rendering, repeated components, reusable custom components, styling and themes, and Rust application integration | 🟥 Planned |
+| Capability design for windows and layouts, labels and text, buttons and inputs, lists and collections, event handlers, data bindings, conditional rendering, repeated components, reusable custom components, styling and themes, and Rust application integration | 🟩 Finished (`docs/rui-capabilities.md` with a capability matrix and Rust parity for each feature) |
 | Investigation of compilation strategies: lower `.rui` to Rust code or to an intermediate representation consumed by RustUI | 🟥 Planned |
 | Optional crate boundary so applications not using `.rui` do not depend on the parser | 🟥 Planned |
 | Rust API parity: every `.rui` capability has an equivalent Rust API | 🟥 Planned |
