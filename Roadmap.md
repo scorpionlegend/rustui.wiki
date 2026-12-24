@@ -279,7 +279,48 @@ Depends on: M1-M6.
 | Exit criterion: no critical accessibility or input regressions in the supported applications | 🟥 Planned |
 | Exit criterion: the OpenWrite adapter is released independently from RustUI Core | 🟥 Planned |
 
-## Cross-cutting tracks
+## M8 - RustCraft Application Framework
+
+Goal: build a RustCraft application on top of RustUI, integrating OpenCode,
+model fetching, Git, and persistent configuration.
+
+Depends on: M1-M7 (stable RustUI foundation).
+
+| Item | Status |
+| --- | --- |
+| **Phase 1: Foundation** — Define core state management approach (signals,
+signals-based, pub-sub, etc.), set up project structure, decide reactivity
+model (signals, observers, manual update cycles), choose test strategy (UI
+state→visual, integration, golden files, etc.), migrate or replicate existing
+28 UI test scenarios as baseline | 🟥 Planned |
+| **Phase 2: Core UI Components** — Chat panel: message rendering, activity
+logs, send input; Model picker: recent groups, provider groupings, live search,
+Free badges, selection; Bottom panel: tabbed interface (Output/Problems/Tests/Git/Terminal/Debug);
+ModelRow component: kind (0=heading, 1=model), key, label, detail, badge, selected;
+Project root display: link chat to filesystem path | 🟥 Planned |
+| **Phase 3: Backend Integration** (choose 2-3) — OpenCode HTTP Basic auth
+(username `opencode`, password from env/keychain); OpenCode model fetch +
+catalogue rendering; RustCraft native agent + API key keychain storage; Git panel:
+repo browsing, file tree, authenticated cloning via libgit2; Permission broker +
+proposal workflow | 🟥 Planned |
+| **Phase 4: Configuration & Persistence** — `config.toml` structure:
+`preferred_backend`, `recent_opencode_models`, `recent_rustcraft_models`, `provider`
+definitions; Persistence round-trip: save/reload recent models, settings across
+app launches; Keyring integration: Windows native backend, store/retrieve passwords;
+Environment variable priority over keychain | 🟥 Planned |
+| **Phase 5: Polish & Verify** — All 28 UI tests pass (baseline regression check);
+All 27 core tests pass + 1 keychain ignored; Manual testing: chat messaging,
+model selection, project root linking; Manual testing: GitHub login, token storage,
+authenticated clone; Cross-backend: switch between OpenCode/RustCraft seamlessly | 🟥 Planned |
+| **Phase 6: Roadmap Checkoff** — "Migrate one real RustCraft plugin end to end"
+documented and tested; Roadmap item marked complete in PL wiki; No open blockers
+for core functionality; Framework ready for incremental feature addition | 🟥 Planned |
+| Exit criterion: RustCraft application runs on RustUI with OpenWrite composition
+and no Slint dependency | 🟥 Planned |
+| Exit criterion: multi-account, multi-panel workflows remain usable | 🟥 Planned |
+| Exit criterion: the composer supports rich text, IME, formatting, undo/redo
+and clipboard round-trips | 🟥 Planned |
+| Exit criterion: RustUI contains no account, mail, OAuth or message-store code | 🟥 Planned |
 
 These run through every milestone:
 
