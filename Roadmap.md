@@ -195,9 +195,9 @@ The earlier brace-based proposal is superseded by this direction; the existing
 | XML/HTML-inspired grammar covering opening, closing and self-closing tags, attributes, comments and multiline attributes | 🟩 Finished (`rustui-rui`: span-preserving AST and recovering parser) |
 | Attribute value model: quoted strings, numbers and booleans | 🟩 Finished (`AttributeValue::{String, Number, Boolean}` with typed element accessors) |
 | Element and attribute registry with kebab-case naming | 🟩 Finished (`Registry::builtin` with `ElementDef`/`AttributeDef`, `ValueKind`, `ChildPolicy` and `kebab_case` normalization) |
-| Span-preserving AST parser with diagnostics | 🟩 Finished (spans on every node; recovering parser; `Error::render` with source excerpt and caret) |
-| Lowering to the same `WidgetNode` tree | 🟩 Finished (`rustui-rui::lower` maps the AST through the registry into `WidgetNode`s with span diagnostics) |
-| Capability design for windows and layouts, labels and text, buttons and inputs, lists and collections, event handlers, data bindings, conditional rendering, repeated components, reusable custom components, styling and themes, and Rust application integration | 🟩 Finished (`docs/rui-capabilities.md` with a capability matrix and Rust parity for each feature) |
+| Span-preserving AST parser with diagnostics | 🟥 Planned |
+| Lowering to the same `WidgetNode` tree | 🟥 Planned |
+| Capability design for windows and layouts, labels and text, buttons and inputs, lists and collections, event handlers, data bindings, conditional rendering, repeated components, reusable custom components, styling and themes, and Rust application integration | 🟥 Planned |
 | Investigation of compilation strategies: lower `.rui` to Rust code or to an intermediate representation consumed by RustUI | 🟥 Planned |
 | Optional crate boundary so applications not using `.rui` do not depend on the parser | 🟥 Planned |
 | Rust API parity: every `.rui` capability has an equivalent Rust API | 🟥 Planned |
@@ -279,48 +279,94 @@ Depends on: M1-M6.
 | Exit criterion: no critical accessibility or input regressions in the supported applications | 🟥 Planned |
 | Exit criterion: the OpenWrite adapter is released independently from RustUI Core | 🟥 Planned |
 
-## M8 - RustCraft Application Framework
+## M8 - RustCraft Foundation
 
-Goal: build a RustCraft application on top of RustUI, integrating OpenCode,
-model fetching, Git, and persistent configuration.
+Goal: define core state management, reactivity model, test strategy, and project structure
+for a RustCraft application on top of RustUI.
 
 Depends on: M1-M7 (stable RustUI foundation).
 
 | Item | Status |
 | --- | --- |
-| **Phase 1: Foundation** — Define core state management approach (signals,
-signals-based, pub-sub, etc.), set up project structure, decide reactivity
-model (signals, observers, manual update cycles), choose test strategy (UI
-state→visual, integration, golden files, etc.), migrate or replicate existing
-28 UI test scenarios as baseline | 🟥 Planned |
-| **Phase 2: Core UI Components** — Chat panel: message rendering, activity
-logs, send input; Model picker: recent groups, provider groupings, live search,
-Free badges, selection; Bottom panel: tabbed interface (Output/Problems/Tests/Git/Terminal/Debug);
-ModelRow component: kind (0=heading, 1=model), key, label, detail, badge, selected;
-Project root display: link chat to filesystem path | 🟥 Planned |
-| **Phase 3: Backend Integration** (choose 2-3) — OpenCode HTTP Basic auth
-(username `opencode`, password from env/keychain); OpenCode model fetch +
-catalogue rendering; RustCraft native agent + API key keychain storage; Git panel:
-repo browsing, file tree, authenticated cloning via libgit2; Permission broker +
-proposal workflow | 🟥 Planned |
-| **Phase 4: Configuration & Persistence** — `config.toml` structure:
-`preferred_backend`, `recent_opencode_models`, `recent_rustcraft_models`, `provider`
-definitions; Persistence round-trip: save/reload recent models, settings across
-app launches; Keyring integration: Windows native backend, store/retrieve passwords;
-Environment variable priority over keychain | 🟥 Planned |
-| **Phase 5: Polish & Verify** — All 28 UI tests pass (baseline regression check);
-All 27 core tests pass + 1 keychain ignored; Manual testing: chat messaging,
-model selection, project root linking; Manual testing: GitHub login, token storage,
-authenticated clone; Cross-backend: switch between OpenCode/RustCraft seamlessly | 🟥 Planned |
-| **Phase 6: Roadmap Checkoff** — "Migrate one real RustCraft plugin end to end"
-documented and tested; Roadmap item marked complete in PL wiki; No open blockers
-for core functionality; Framework ready for incremental feature addition | 🟥 Planned |
-| Exit criterion: RustCraft application runs on RustUI with OpenWrite composition
-and no Slint dependency | 🟥 Planned |
+| Define core state management approach (signals, signals-based, pub-sub, etc.) | 🟥 Planned |
+| Set up project structure for UI framework | 🟥 Planned |
+| Decide on reactivity model (signals, observers, manual update cycles) | 🟥 Planned |
+| Choose test strategy (UI state→visual, integration, golden files, etc.) | 🟥 Planned |
+| Migrate or replicate existing 28 UI test scenarios as baseline | 🟥 Planned |
+
+## M9 - Core UI Components
+
+Goal: build the primary UI components for a RustCraft application on top of RustUI.
+
+Depends on: M8 (RustCraft Foundation).
+
+| Item | Status |
+| --- | --- |
+| Chat panel: message rendering, activity logs, send input | 🟥 Planned |
+| Model picker: recent groups, provider groupings, live search, Free badges, selection | 🟥 Planned |
+| Bottom panel: tabbed interface (Output/Problems/Tests/Git/Terminal/Debug) | 🟥 Planned |
+| ModelRow component: kind (0=heading, 1=model), key, label, detail, badge, selected | 🟥 Planned |
+| Project root display: link chat to filesystem path | 🟥 Planned |
+
+## M10 - Backend Integration
+
+Goal: integrate backends (OpenCode, RustCraft, Git) into the RustCraft application.
+
+Depends on: M9 (Core UI Components).
+
+| Item | Status |
+| --- | --- |
+| OpenCode HTTP Basic auth (username `opencode`, password from env/keychain) | 🟥 Planned |
+| OpenCode model fetch + catalogue rendering | 🟥 Planned |
+| RustCraft native agent + API key keychain storage | 🟥 Planned |
+| Git panel: repo browsing, file tree, authenticated cloning via libgit2 | 🟥 Planned |
+| Permission broker + proposal workflow | 🟥 Planned |
+
+## M11 - Configuration & Persistence
+
+Goal: configuration, persistence, and environment integration for the RustCraft application.
+
+Depends on: M10 (Backend Integration).
+
+| Item | Status |
+| --- | --- |
+| `config.toml` structure: `preferred_backend`, `recent_opencode_models`, `recent_rustcraft_models`, `provider` definitions | 🟥 Planned |
+| Persistence round-trip: save/reload recent models, settings across app launches | 🟥 Planned |
+| Keyring integration: Windows native backend, store/retrieve passwords | 🟥 Planned |
+| Environment variable priority over keychain | 🟥 Planned |
+
+## M12 - Polish & Verify
+
+Goal: polishing, testing, and cross-backend verification for the RustCraft application.
+
+Depends on: M11 (Configuration & Persistence).
+
+| Item | Status |
+| --- | --- |
+| All 28 UI tests pass (baseline regression check) | 🟥 Planned |
+| All 27 core tests pass + 1 keychain ignored | 🟥 Planned |
+| Manual testing: chat messaging, model selection, project root linking | 🟥 Planned |
+| Manual testing: GitHub login, token storage, authenticated clone | 🟥 Planned |
+| Cross-backend: switch between OpenCode/RustCraft seamlessly | 🟥 Planned |
+
+## M13 - Roadmap Checkoff
+
+Goal: final sign-off and incremental feature readiness for the RustCraft application.
+
+Depends on: M12 (Polish & Verify).
+
+| Item | Status |
+| --- | --- |
+| "Migrate one real RustCraft plugin end to end" documented and tested | 🟥 Planned |
+| Roadmap item marked complete in PL wiki | 🟥 Planned |
+| No open blockers for core functionality | 🟥 Planned |
+| Framework ready for incremental feature addition | 🟥 Planned |
+| Exit criterion: RustCraft application runs on RustUI with OpenWrite composition and no Slint dependency | 🟥 Planned |
 | Exit criterion: multi-account, multi-panel workflows remain usable | 🟥 Planned |
-| Exit criterion: the composer supports rich text, IME, formatting, undo/redo
-and clipboard round-trips | 🟥 Planned |
+| Exit criterion: the composer supports rich text, IME, formatting, undo/redo and clipboard round-trips | 🟥 Planned |
 | Exit criterion: RustUI contains no account, mail, OAuth or message-store code | 🟥 Planned |
+
+## Cross-cutting tracks
 
 These run through every milestone:
 
